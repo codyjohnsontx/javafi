@@ -7,7 +7,6 @@
     "lib": [
       "ES2022"
     ],
-    "rootDir": ".",
     "outDir": "dist",
     "types": [
       "node"
