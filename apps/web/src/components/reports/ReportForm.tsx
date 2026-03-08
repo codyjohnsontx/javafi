@@ -29,7 +29,7 @@ export const ReportForm = ({ shopName, isPending, errorMessage, onSubmit }: Repo
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[2rem] border border-[var(--border)] bg-white/90 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.06)] sm:p-8"
+      className="rounded-[1.75rem] border border-[var(--border)] bg-white/76 p-6 shadow-[0_12px_36px_rgba(29,39,51,0.05)] sm:p-7"
     >
       <div className="flex flex-col gap-2">
         <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">Submit a speed report</p>
@@ -37,7 +37,7 @@ export const ReportForm = ({ shopName, isPending, errorMessage, onSubmit }: Repo
           {shopName ? `How was the WiFi at ${shopName}?` : "Share the connection quality"}
         </h1>
         <p className="max-w-2xl text-[var(--muted)]">
-          Run your preferred speed test, then drop the numbers here. Keep the note short and practical for the next remote worker.
+          Add your latest result and leave a short, useful note for the next worker.
         </p>
       </div>
 
@@ -90,12 +90,12 @@ export const ReportForm = ({ shopName, isPending, errorMessage, onSubmit }: Repo
           value={note}
           onChange={(event) => setNote(event.target.value)}
           placeholder="Examples: good for Zoom, busy at lunch, stable on VPN, loud room but excellent upload."
-          className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--panel)] px-4 py-3 outline-none transition focus:border-[var(--accent)]"
+          className="rounded-[1.25rem] border border-[var(--border)] bg-[var(--panel)] px-4 py-3 outline-none transition focus:border-[var(--accent)]"
         />
       </label>
 
       {errorMessage ? (
-        <p className="mt-4 rounded-2xl bg-rose-100 px-4 py-3 text-sm font-medium text-rose-900">{errorMessage}</p>
+        <p className="mt-4 rounded-2xl bg-[rgba(188,112,120,0.14)] px-4 py-3 text-sm font-medium text-[rgb(117,63,71)]">{errorMessage}</p>
       ) : null}
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -103,7 +103,7 @@ export const ReportForm = ({ shopName, isPending, errorMessage, onSubmit }: Repo
         <button
           type="submit"
           disabled={isPending}
-          className="rounded-full bg-[var(--ink)] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-full bg-[var(--accent)] px-6 py-3 font-semibold text-white transition hover:bg-[var(--ink)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isPending ? "Submitting..." : "Submit report"}
         </button>

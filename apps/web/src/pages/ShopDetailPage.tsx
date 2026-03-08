@@ -27,15 +27,15 @@ export const ShopDetailPage = () => {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-[2.5rem] border border-[var(--border)] bg-white/88 p-8 shadow-[0_20px_80px_rgba(15,23,42,0.07)] sm:p-10">
+      <section className="rounded-[2rem] border border-[var(--border)] bg-white/76 p-7 shadow-[0_14px_40px_rgba(29,39,51,0.05)] sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">{data.city}, {data.state}</p>
               <StatusBadge value={data.freshnessLabel} />
             </div>
-            <h1 className="mt-3 font-display text-5xl tracking-tight">{data.name}</h1>
-            <p className="mt-3 text-lg text-[var(--muted)]">{data.address}, {data.city}, {data.state} {data.postalCode}</p>
+            <h1 className="mt-3 font-display text-4xl tracking-tight sm:text-5xl">{data.name}</h1>
+            <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">{data.address}, {data.city}, {data.state} {data.postalCode}</p>
             <p className="mt-4 text-sm font-medium text-[var(--muted)]">
               {formatReportCount(data.reportCount)} · Last reported {formatRelativeTime(data.lastReportedAt)}
             </p>
@@ -43,7 +43,7 @@ export const ShopDetailPage = () => {
 
           <Link
             to={`/shops/${data.slug}/report`}
-            className="inline-flex rounded-full bg-[var(--ink)] px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5"
+            className="inline-flex rounded-full bg-[var(--accent)] px-6 py-3 font-semibold text-white transition hover:bg-[var(--ink)]"
           >
             Submit a new report
           </Link>
@@ -58,17 +58,17 @@ export const ShopDetailPage = () => {
       </section>
 
       <section className="grid gap-6 xl:grid-cols-[1.2fr_0.8fr]">
-        <div className="rounded-[2rem] border border-[var(--border)] bg-white/85 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.05)]">
+        <div className="rounded-[1.75rem] border border-[var(--border)] bg-white/74 p-5 shadow-[0_10px_30px_rgba(29,39,51,0.05)] sm:p-6">
           <div className="flex items-center justify-between gap-4">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">Recent reports</p>
-              <h2 className="mt-2 font-display text-3xl tracking-tight">How the connection has held up lately</h2>
+              <h2 className="mt-2 font-display text-2xl tracking-tight">Recent reports</h2>
             </div>
           </div>
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-5 space-y-3">
             {data.recentReports.map((report) => (
-              <div key={report.id} className="rounded-[1.5rem] border border-[var(--border)] bg-[var(--panel)] p-4">
+              <div key={report.id} className="rounded-[1.25rem] border border-[var(--border)] bg-[var(--panel)]/80 p-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex gap-5">
                     <div>
@@ -93,13 +93,13 @@ export const ShopDetailPage = () => {
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-[var(--border)] bg-white/85 p-6 shadow-[0_18px_60px_rgba(15,23,42,0.05)]">
+        <div className="rounded-[1.75rem] border border-[var(--border)] bg-white/74 p-5 shadow-[0_10px_30px_rgba(29,39,51,0.05)] sm:p-6">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">Remote worker notes</p>
-          <h2 className="mt-2 font-display text-3xl tracking-tight">Quick context beyond the numbers</h2>
-          <div className="mt-6 space-y-4">
+          <h2 className="mt-2 font-display text-2xl tracking-tight">Notes</h2>
+          <div className="mt-5 space-y-3">
             {data.recentNotes.length > 0 ? (
               data.recentNotes.map((note) => (
-                <div key={note.id} className="rounded-[1.5rem] bg-[var(--panel)] p-4">
+                <div key={note.id} className="rounded-[1.25rem] bg-[var(--panel)]/80 p-4">
                   <p className="leading-7 text-[var(--ink)]">{note.note}</p>
                   <p className="mt-3 text-sm font-medium text-[var(--muted)]">{formatRelativeTime(note.createdAt)}</p>
                 </div>

@@ -9,7 +9,7 @@ type ShopCardProps = {
 };
 
 export const ShopCard = ({ shop }: ShopCardProps) => (
-  <article className="rounded-[2rem] border border-[var(--border)] bg-white/85 p-6 shadow-[0_20px_70px_rgba(15,23,42,0.06)] transition hover:-translate-y-1">
+  <article className="rounded-[1.5rem] border border-[var(--border)] bg-white/76 p-5 shadow-[0_12px_34px_rgba(29,39,51,0.05)] transition hover:border-[rgba(88,112,138,0.26)]">
     <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
       <div>
         <div className="flex flex-wrap items-center gap-3">
@@ -27,13 +27,13 @@ export const ShopCard = ({ shop }: ShopCardProps) => (
       <div className="flex gap-3">
         <Link
           to={`/shops/${shop.slug}`}
-          className="rounded-full border border-[var(--border)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:bg-[var(--panel)]"
+          className="rounded-full border border-[var(--border)] bg-white/45 px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:bg-white/70"
         >
           View details
         </Link>
         <Link
           to={`/shops/${shop.slug}/report`}
-          className="rounded-full bg-[var(--ink)] px-4 py-2 text-sm font-semibold text-white transition hover:-translate-y-0.5"
+          className="rounded-full bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[var(--ink)]"
         >
           Submit report
         </Link>
@@ -41,15 +41,15 @@ export const ShopCard = ({ shop }: ShopCardProps) => (
     </div>
 
     <div className="mt-6 grid gap-3 sm:grid-cols-3">
-      <div className="rounded-[1.25rem] bg-[var(--panel)] p-4">
+      <div className="rounded-[1rem] border border-[rgba(49,64,82,0.08)] bg-[var(--panel)]/80 p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Download</p>
         <p className="mt-2 text-2xl font-semibold">{formatMbps(shop.averageDownloadMbps)}</p>
       </div>
-      <div className="rounded-[1.25rem] bg-[var(--panel)] p-4">
+      <div className="rounded-[1rem] border border-[rgba(49,64,82,0.08)] bg-[var(--panel)]/80 p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Upload</p>
         <p className="mt-2 text-2xl font-semibold">{formatMbps(shop.averageUploadMbps)}</p>
       </div>
-      <div className="rounded-[1.25rem] bg-[var(--panel)] p-4">
+      <div className="rounded-[1rem] border border-[rgba(49,64,82,0.08)] bg-[var(--panel)]/80 p-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted)]">Ping</p>
         <p className="mt-2 text-2xl font-semibold">{formatPing(shop.averagePingMs)}</p>
       </div>

@@ -40,13 +40,13 @@ export const ShopListPage = () => {
 
   return (
     <div className="space-y-8">
-      <section className="rounded-[2.25rem] border border-[var(--border)] bg-white/85 p-7 shadow-[0_20px_80px_rgba(15,23,42,0.06)] sm:p-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">Shop directory</p>
-        <div className="mt-3 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <section className="rounded-[1.75rem] border border-[var(--border)] bg-white/74 p-6 shadow-[0_12px_38px_rgba(29,39,51,0.05)] sm:p-7">
+        <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[var(--muted)]">Shop directory</p>
+        <div className="mt-3 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <h1 className="font-display text-5xl tracking-tight">Find a cafe that can carry a workday.</h1>
-            <p className="mt-3 max-w-2xl text-[var(--muted)]">
-              Compare crowdsourced coffee shop speed reports, then choose the spot that fits your calls, uploads, and focus time.
+            <h1 className="font-display text-4xl tracking-tight">Coffee shops</h1>
+            <p className="mt-3 max-w-xl text-[var(--muted)]">
+              Compare speed reports and freshness before you go.
             </p>
           </div>
 
@@ -102,7 +102,7 @@ export const ShopListPage = () => {
         />
       ) : null}
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         {shops.data?.items.map((shop) => (
           <ShopCard key={shop.id} shop={shop} />
         ))}
