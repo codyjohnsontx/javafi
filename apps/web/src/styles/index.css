@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+@import "tailwindcss";
+
+:root {
+  --surface: #f7f1e4;
+  --panel: #fdf9f2;
+  --ink: #1e1f1a;
+  --muted: #5f6358;
+  --border: rgba(38, 45, 33, 0.12);
+  --accent: #f59e0b;
+  --accent-soft: #fde68a;
+}
+
+@theme inline {
+  --font-display: "Space Grotesk", "Avenir Next", "Trebuchet MS", sans-serif;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
+}
+
+html {
+  background: var(--surface);
+}
+
+body {
+  min-width: 320px;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  transition-duration: 180ms;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--ink);
+}
