@@ -1,0 +1,14 @@
+node_modules
+dist
+build
+.DS_Store
+.env
+.env.*
+!.env.example
+coverage
+.turbo
+.vite
+*.log
+apps/api/generated
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal

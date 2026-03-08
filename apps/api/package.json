@@ -1,0 +1,7 @@
+{
+  "name": "@javafi/api",
+  "version": "0.1.0",
+  "private": true,
+  "description": "JavaFi API application.",
+  "type": "module"
+}
