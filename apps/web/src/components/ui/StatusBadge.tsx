@@ -2,9 +2,9 @@ import type { FreshnessLabel } from "../../lib/contracts.js";
 import { formatFreshness } from "../../lib/format.js";
 
 const badgeClassNames: Record<FreshnessLabel, string> = {
-  fresh: "bg-emerald-100 text-emerald-900 ring-emerald-200",
-  recent: "bg-amber-100 text-amber-900 ring-amber-200",
-  stale: "bg-slate-200 text-slate-700 ring-slate-300",
+  fresh: "bg-[rgba(116,151,135,0.16)] text-[rgb(59,87,76)] ring-[rgba(116,151,135,0.22)]",
+  recent: "bg-[rgba(132,144,168,0.18)] text-[rgb(70,82,102)] ring-[rgba(132,144,168,0.24)]",
+  stale: "bg-[rgba(93,107,122,0.15)] text-[rgb(78,89,102)] ring-[rgba(93,107,122,0.18)]",
 };
 
 type StatusBadgeProps = {

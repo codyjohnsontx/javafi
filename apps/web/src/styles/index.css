@@ -2,13 +2,13 @@
 @import "tailwindcss";
 
 :root {
-  --surface: #f7f1e4;
-  --panel: #fdf9f2;
-  --ink: #1e1f1a;
-  --muted: #5f6358;
-  --border: rgba(38, 45, 33, 0.12);
-  --accent: #f59e0b;
-  --accent-soft: #fde68a;
+  --surface: #dfe6ee;
+  --panel: #eef3f7;
+  --ink: #1d2733;
+  --muted: #5d6b7a;
+  --border: rgba(49, 64, 82, 0.14);
+  --accent: #58708a;
+  --accent-soft: #c5d2df;
 }
 
 @theme inline {
@@ -17,13 +17,16 @@
 }
 
 html {
-  background: var(--surface);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 38%),
+    linear-gradient(180deg, rgba(226, 234, 243, 0.95), rgba(223, 230, 238, 1));
 }
 
 body {
   min-width: 320px;
   font-family: var(--font-sans);
   color: var(--ink);
+  background: transparent;
 }
 
 a,
@@ -31,7 +34,7 @@ button,
 input,
 select,
 textarea {
-  transition-duration: 180ms;
+  transition-duration: 140ms;
 }
 
 ::selection {

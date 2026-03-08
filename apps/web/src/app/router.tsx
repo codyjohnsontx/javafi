@@ -8,16 +8,17 @@ import { SubmitReportPage } from "../pages/SubmitReportPage.js";
 const navLinkClassName = ({ isActive }: { isActive: boolean }) =>
   [
     "rounded-full px-4 py-2 text-sm font-semibold transition",
-    isActive ? "bg-[var(--ink)] text-white" : "text-[var(--muted)] hover:bg-white/70 hover:text-[var(--ink)]",
+    isActive
+      ? "bg-[var(--accent)] text-white"
+      : "text-[var(--muted)] hover:bg-white/60 hover:text-[var(--ink)]",
   ].join(" ");
 
 const RootLayout = () => (
   <div className="relative min-h-screen overflow-hidden bg-[var(--surface)] text-[var(--ink)]">
-    <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(254,215,170,0.55),_transparent_32%),radial-gradient(circle_at_right,_rgba(110,231,183,0.22),_transparent_28%),linear-gradient(180deg,_rgba(255,255,255,0.6),_transparent_40%)]" />
-    <header className="relative border-b border-[var(--border)] bg-white/75 backdrop-blur">
+    <header className="relative border-b border-[var(--border)] bg-[rgba(238,243,247,0.82)] backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent)] text-lg font-black text-[var(--ink)] shadow-[0_12px_30px_rgba(245,158,11,0.22)]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[rgba(88,112,138,0.18)] text-sm font-black text-[var(--ink)] shadow-[0_6px_18px_rgba(29,39,51,0.08)]">
             J
           </div>
           <div>
@@ -26,7 +27,7 @@ const RootLayout = () => (
           </div>
         </Link>
 
-        <nav className="flex items-center gap-2 rounded-full bg-[var(--panel)] p-1">
+        <nav className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/50 p-1">
           <NavLink to="/" className={navLinkClassName} end>
             Home
           </NavLink>
@@ -37,14 +38,14 @@ const RootLayout = () => (
       </div>
     </header>
 
-    <main className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+    <main className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       <Outlet />
     </main>
   </div>
 );
 
 const NotFoundPage = () => (
-  <div className="rounded-[2rem] border border-[var(--border)] bg-white/80 p-10 shadow-[0_20px_70px_rgba(15,23,42,0.06)]">
+  <div className="rounded-[2rem] border border-[var(--border)] bg-white/72 p-10 shadow-[0_12px_34px_rgba(29,39,51,0.06)]">
     <p className="text-sm font-semibold uppercase tracking-[0.24em] text-[var(--muted)]">Not found</p>
     <h1 className="mt-3 font-display text-4xl">This route does not exist.</h1>
     <p className="mt-4 max-w-xl text-[var(--muted)]">
@@ -52,7 +53,7 @@ const NotFoundPage = () => (
     </p>
     <Link
       to="/shops"
-      className="mt-6 inline-flex rounded-full bg-[var(--ink)] px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5"
+      className="mt-6 inline-flex rounded-full bg-[var(--accent)] px-5 py-3 font-semibold text-white transition hover:bg-[var(--ink)]"
     >
       Browse shops
     </Link>
