@@ -1,10 +1,20 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "outDir": "dist"
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": [
+      "ES2022"
+    ],
+    "rootDir": ".",
+    "outDir": "dist",
+    "types": [
+      "node"
+    ]
   },
   "include": [
-    "src",
-    "prisma"
+    "src/**/*.ts",
+    "prisma/seed.ts"
   ]
 }
