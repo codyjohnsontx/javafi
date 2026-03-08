@@ -1,9 +1,25 @@
 {
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "jsx": "react-jsx"
+    "jsx": "react-jsx",
+    "baseUrl": ".",
+    "types": [
+      "vite/client"
+    ],
+    "paths": {
+      "@/*": [
+        "./src/*"
+      ],
+      "@javafi/shared": [
+        "../../packages/shared/src/index.ts"
+      ],
+      "@javafi/shared/*": [
+        "../../packages/shared/src/*"
+      ]
+    }
   },
   "include": [
-    "src"
+    "src",
+    "vite-env.d.ts"
   ]
 }
