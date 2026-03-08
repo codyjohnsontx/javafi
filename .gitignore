@@ -10,5 +10,6 @@ coverage
 .vite
 *.log
 apps/api/generated
+apps/api/src/generated
 apps/api/prisma/dev.db
 apps/api/prisma/dev.db-journal

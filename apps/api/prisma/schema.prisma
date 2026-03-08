@@ -1,0 +1,45 @@
+generator client {
+  provider               = "prisma-client"
+  output                 = "../src/generated/prisma"
+  moduleFormat           = "esm"
+  generatedFileExtension = "ts"
+  importFileExtension    = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CoffeeShop {
+  id          String        @id @default(cuid())
+  name        String
+  slug        String        @unique
+  address     String
+  city        String
+  state       String
+  postalCode  String
+  latitude    Decimal?
+  longitude   Decimal?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  speedReports SpeedReport[]
+
+  @@index([city])
+  @@index([state])
+  @@index([city, state])
+}
+
+model SpeedReport {
+  id            String     @id @default(cuid())
+  coffeeShopId  String
+  downloadMbps  Decimal
+  uploadMbps    Decimal
+  pingMs        Int
+  note          String?
+  createdAt     DateTime   @default(now())
+  coffeeShop    CoffeeShop @relation(fields: [coffeeShopId], references: [id], onDelete: Cascade)
+
+  @@index([coffeeShopId])
+  @@index([createdAt])
+  @@index([coffeeShopId, createdAt])
+}
