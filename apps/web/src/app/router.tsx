@@ -13,18 +13,35 @@ const navLinkClassName = ({ isActive }: { isActive: boolean }) =>
       : "text-[var(--muted)] hover:bg-white/60 hover:text-[var(--ink)]",
   ].join(" ");
 
+const JavaFiLogo = () => (
+  <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[rgba(88,112,138,0.18)] bg-white/60 shadow-[0_6px_18px_rgba(29,39,51,0.06)]">
+    <svg
+      viewBox="0 0 48 48"
+      aria-hidden="true"
+      className="h-7 w-7 text-[var(--ink)]"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2.6"
+    >
+      <path d="M16 22h13a4 4 0 0 1 4 4v3a7 7 0 0 1-7 7h-7a7 7 0 0 1-7-7v-3a4 4 0 0 1 4-4Z" />
+      <path d="M33 24h2.5a3.5 3.5 0 1 1 0 7H33" />
+      <path d="M14 38h20" />
+      <path d="M17.5 11.2a12.4 12.4 0 0 1 13 0" />
+      <path d="M20.7 14.8a7.4 7.4 0 0 1 6.6 0" />
+      <path d="M23.3 18.2a2.6 2.6 0 0 1 1.4 0" />
+    </svg>
+  </div>
+);
+
 const RootLayout = () => (
   <div className="relative min-h-screen overflow-hidden bg-[var(--surface)] text-[var(--ink)]">
     <header className="relative border-b border-[var(--border)] bg-[rgba(238,243,247,0.82)] backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
         <Link to="/" className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[rgba(88,112,138,0.18)] text-sm font-black text-[var(--ink)] shadow-[0_6px_18px_rgba(29,39,51,0.08)]">
-            J
-          </div>
-          <div>
-            <p className="font-display text-xl tracking-tight">JavaFi</p>
-            <p className="text-sm text-[var(--muted)]">Coffee shop WiFi, mapped by workers.</p>
-          </div>
+          <JavaFiLogo />
+          <p className="font-display text-2xl font-semibold tracking-tight">JavaFi</p>
         </Link>
 
         <nav className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-white/50 p-1">
